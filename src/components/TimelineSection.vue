@@ -1,34 +1,18 @@
 <script setup>
-const milestones = [
-  {
-    year: '20XX',
-    title: 'Licenciatura em Solicitadoria',
-    description: '[Placeholder — instituição de ensino e conclusão do curso]',
-  },
-  {
-    year: '20XX',
-    title: 'Início de carreira',
-    description: '[Placeholder — primeiros passos profissionais, primeiro escritório ou entidade onde trabalhou]',
-  },
-  {
-    year: '20XX',
-    title: 'Especialização',
-    description: '[Placeholder — formação complementar, especializações ou áreas de foco adquiridas]',
-  },
-  {
-    year: '20XX',
-    title: 'Abertura do escritório próprio',
-    description: '[Placeholder — criação do seu próprio espaço e afirmação da identidade profissional independente]',
-  },
-]
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm } = useI18n()
+
+const milestones = computed(() => tm('timeline.items'))
 </script>
 
 <template>
   <section id="percurso" class="py-24 bg-primary-900">
     <div class="mx-auto max-w-4xl px-6">
       <div class="text-center mb-16">
-        <p class="text-gold-400 text-xs font-semibold tracking-[0.2em] uppercase mb-4">Percurso</p>
-        <h2 class="font-serif text-4xl font-semibold text-white">Uma carreira construída<br />com dedicação</h2>
+        <p class="text-gold-400 text-xs font-semibold tracking-[0.2em] uppercase mb-4">{{ t('timeline.label') }}</p>
+        <h2 class="font-serif text-4xl font-semibold text-white" style="white-space: pre-line">{{ t('timeline.heading') }}</h2>
         <div class="w-10 h-0.5 bg-gold-400 mx-auto mt-6"></div>
       </div>
 
@@ -39,7 +23,7 @@ const milestones = [
         <div class="space-y-12">
           <div
             v-for="(item, i) in milestones"
-            :key="item.year"
+            :key="item.year + i"
             :class="['relative flex flex-col md:flex-row gap-6 md:gap-0', i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse']"
           >
             <!-- Content -->

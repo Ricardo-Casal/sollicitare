@@ -1,3 +1,8 @@
+<script setup>
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+</script>
+
 <template>
   <section id="sobre" class="py-24 bg-white">
     <div class="mx-auto max-w-6xl px-6">
@@ -18,36 +23,30 @@
 
         <!-- Text -->
         <div>
-          <p class="text-gold-500 text-xs font-semibold tracking-[0.2em] uppercase mb-4">Sobre</p>
-          <h2 class="font-serif text-4xl font-semibold text-primary-900 leading-tight mb-6">
-            Comprometida com<br />os seus direitos
+          <p class="text-gold-500 text-xs font-semibold tracking-[0.2em] uppercase mb-4">{{ t('about.label') }}</p>
+          <h2 class="font-serif text-4xl font-semibold text-primary-900 leading-tight mb-6" style="white-space: pre-line">
+            {{ t('about.heading') }}
           </h2>
           <div class="w-10 h-0.5 bg-gold-400 mb-8"></div>
 
           <div class="space-y-4 text-gray-600 leading-relaxed">
-            <p>
-              [Placeholder — breve apresentação da solicitadora. Quem é, qual a sua missão e valores.]
-            </p>
-            <p>
-              Com formação sólida e anos de experiência, oferece um atendimento personalizado, próximo e transparente, acompanhando cada cliente ao longo de todo o processo.
-            </p>
-            <p>
-              O escritório caracteriza-se pela atenção ao detalhe, rigor técnico e pela relação de confiança construída com cada cliente.
-            </p>
+            <p>{{ t('about.p1') }}</p>
+            <p>{{ t('about.p2') }}</p>
+            <p>{{ t('about.p3') }}</p>
           </div>
 
           <div class="mt-10 grid grid-cols-3 gap-6">
             <div class="text-center">
               <p class="font-serif text-3xl font-semibold text-primary-800">+XX</p>
-              <p class="text-xs text-gray-500 mt-1 uppercase tracking-wide">Anos de<br />experiência</p>
+              <p class="text-xs text-gray-500 mt-1 uppercase tracking-wide" style="white-space: pre-line">{{ t('about.statsExp') }}</p>
             </div>
             <div class="text-center border-x border-gray-100">
               <p class="font-serif text-3xl font-semibold text-primary-800">+XXX</p>
-              <p class="text-xs text-gray-500 mt-1 uppercase tracking-wide">Processos<br />concluídos</p>
+              <p class="text-xs text-gray-500 mt-1 uppercase tracking-wide" style="white-space: pre-line">{{ t('about.statsCases') }}</p>
             </div>
             <div class="text-center">
               <p class="font-serif text-3xl font-semibold text-primary-800">100%</p>
-              <p class="text-xs text-gray-500 mt-1 uppercase tracking-wide">Dedicação<br />ao cliente</p>
+              <p class="text-xs text-gray-500 mt-1 uppercase tracking-wide" style="white-space: pre-line">{{ t('about.statsDedication') }}</p>
             </div>
           </div>
         </div>

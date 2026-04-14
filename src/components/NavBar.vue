@@ -1,5 +1,8 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t, locale } = useI18n()
 
 const scrolled = ref(false)
 const menuOpen = ref(false)
@@ -11,13 +14,18 @@ function onScroll() {
 onMounted(() => window.addEventListener('scroll', onScroll))
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
-const links = [
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Serviços', href: '#servicos' },
-  { label: 'Percurso', href: '#percurso' },
-  { label: 'Localização', href: '#localizacao' },
-  { label: 'Contacto', href: '#contacto' },
-]
+const links = computed(() => [
+  { label: t('nav.about'), href: '#sobre' },
+  { label: t('nav.services'), href: '#servicos' },
+  { label: t('nav.timeline'), href: '#percurso' },
+  { label: t('nav.location'), href: '#localizacao' },
+  { label: t('nav.contact'), href: '#contacto' },
+])
+
+function setLocale(lang) {
+  locale.value = lang
+  localStorage.setItem('locale', lang)
+}
 </script>
 
 <template>
@@ -54,17 +62,40 @@ const links = [
               : 'border-white text-white hover:bg-white hover:text-primary-800',
           ]"
         >
-          Marcar Consulta
+          {{ t('nav.cta') }}
         </a>
+
+        <!-- Language switcher -->
+        <div class="flex items-center gap-1 text-xs font-semibold tracking-wide" :class="scrolled ? 'text-gray-500' : 'text-white/60'">
+          <button
+            @click="setLocale('pt')"
+            :class="locale === 'pt' ? (scrolled ? 'text-primary-800' : 'text-white') : 'hover:text-gold-400 transition-colors'"
+          >PT</button>
+          <span class="opacity-40">|</span>
+          <button
+            @click="setLocale('en')"
+            :class="locale === 'en' ? (scrolled ? 'text-primary-800' : 'text-white') : 'hover:text-gold-400 transition-colors'"
+          >EN</button>
+        </div>
       </nav>
 
-      <!-- Mobile burger -->
-      <button class="md:hidden" @click="menuOpen = !menuOpen" :class="scrolled ? 'text-primary-800' : 'text-white'">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path v-if="!menuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <!-- Mobile right side -->
+      <div class="md:hidden flex items-center gap-4">
+        <!-- Language switcher mobile -->
+        <div class="flex items-center gap-1 text-xs font-semibold" :class="scrolled ? 'text-gray-500' : 'text-white/70'">
+          <button @click="setLocale('pt')" :class="locale === 'pt' ? (scrolled ? 'text-primary-800' : 'text-white') : ''">PT</button>
+          <span class="opacity-40">|</span>
+          <button @click="setLocale('en')" :class="locale === 'en' ? (scrolled ? 'text-primary-800' : 'text-white') : ''">EN</button>
+        </div>
+
+        <!-- Burger -->
+        <button @click="menuOpen = !menuOpen" :class="scrolled ? 'text-primary-800' : 'text-white'">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path v-if="!menuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile menu -->
@@ -79,7 +110,7 @@ const links = [
         {{ link.label }}
       </a>
       <a href="#contacto" class="mt-3 block text-center text-sm font-medium px-4 py-2 rounded border border-primary-800 text-primary-800" @click="menuOpen = false">
-        Marcar Consulta
+        {{ t('nav.cta') }}
       </a>
     </div>
   </header>

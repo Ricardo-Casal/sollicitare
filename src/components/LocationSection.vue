@@ -1,29 +1,33 @@
+<script setup>
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+</script>
+
 <template>
   <section id="localizacao" class="py-24 bg-white">
     <div class="mx-auto max-w-6xl px-6">
       <div class="text-center mb-16">
-        <p class="text-gold-500 text-xs font-semibold tracking-[0.2em] uppercase mb-4">Localização</p>
-        <h2 class="font-serif text-4xl font-semibold text-primary-900">Onde nos encontrar</h2>
+        <p class="text-gold-500 text-xs font-semibold tracking-[0.2em] uppercase mb-4">{{ t('location.label') }}</p>
+        <h2 class="font-serif text-4xl font-semibold text-primary-900">{{ t('location.heading') }}</h2>
         <div class="w-10 h-0.5 bg-gold-400 mx-auto mt-6"></div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-12 items-start">
         <!-- Map placeholder -->
         <div class="aspect-video md:aspect-square bg-gray-100 rounded-sm overflow-hidden flex items-center justify-center">
-          <!-- Replace src with actual Google Maps embed -->
           <div class="text-center text-gray-400">
             <svg class="w-12 h-12 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <p class="text-sm">[Mapa — incorporar Google Maps]</p>
+            <p class="text-sm">{{ t('location.mapPlaceholder') }}</p>
           </div>
         </div>
 
         <!-- Info -->
         <div class="space-y-8">
           <div>
-            <h3 class="font-serif text-xl font-semibold text-primary-900 mb-4">Escritório</h3>
+            <h3 class="font-serif text-xl font-semibold text-primary-900 mb-4">{{ t('location.officeTitle') }}</h3>
             <div class="space-y-3 text-gray-600">
               <div class="flex items-start gap-3">
                 <svg class="w-5 h-5 text-gold-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,19 +52,19 @@
           </div>
 
           <div>
-            <h3 class="font-serif text-xl font-semibold text-primary-900 mb-4">Horário</h3>
+            <h3 class="font-serif text-xl font-semibold text-primary-900 mb-4">{{ t('location.hoursTitle') }}</h3>
             <div class="space-y-2 text-sm text-gray-600">
               <div class="flex justify-between">
-                <span>Segunda a Sexta</span>
+                <span>{{ t('location.weekdays') }}</span>
                 <span class="font-medium text-primary-800">09:00 – 18:00</span>
               </div>
               <div class="flex justify-between">
-                <span>Sábado</span>
-                <span class="font-medium text-primary-800">Por marcação</span>
+                <span>{{ t('location.saturday') }}</span>
+                <span class="font-medium text-primary-800">{{ t('location.byAppointment') }}</span>
               </div>
               <div class="flex justify-between">
-                <span>Domingo</span>
-                <span class="text-gray-400">Encerrado</span>
+                <span>{{ t('location.sunday') }}</span>
+                <span class="text-gray-400">{{ t('location.closed') }}</span>
               </div>
             </div>
           </div>
@@ -69,7 +73,7 @@
             href="#contacto"
             class="inline-block px-6 py-3 bg-primary-800 text-white text-sm font-medium rounded hover:bg-primary-900 transition-colors"
           >
-            Marcar Consulta
+            {{ t('location.cta') }}
           </a>
         </div>
       </div>
