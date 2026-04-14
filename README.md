@@ -1,5 +1,43 @@
-# Vue 3 + Vite
+# Sollicitare
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Institutional website for a law firm, built with Vue 3, Vite and Tailwind CSS.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Tech Stack
+
+- [Vue 3](https://vuejs.org/) — frontend framework using Composition API (`<script setup>`)
+- [Vite](https://vitejs.dev/) — build tool and dev server
+- [Tailwind CSS](https://tailwindcss.com/) — utility-first CSS framework
+- [@tailwindcss/forms](https://github.com/tailwindlabs/tailwindcss-forms) — form styling plugin
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── NavBar.vue
+│   ├── HeroSection.vue
+│   ├── AboutSection.vue
+│   ├── ServicesSection.vue
+│   ├── TimelineSection.vue
+│   ├── LocationSection.vue
+│   ├── ContactSection.vue
+│   └── FooterSection.vue
+├── assets/
+├── App.vue
+├── main.js
+└── style.css
+```
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
